@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>TruLub 💖</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500&family=Luckiest+Guy&display=swap" rel="stylesheet">
+</head>
+<body>
+
+
+<!-- Animated Heart Wallpaper -->
+<div class="floating-hearts"></div>
+
+<!-- Cupid GIFs on both sides -->
+<img src="cupid.gif" class="cupid-gif cupid-left" alt="Cupid left" draggable="false" />
+<img src="cupid.gif" class="cupid-gif cupid-right" alt="Cupid right" draggable="false" />
+
+<!-- LOGIN -->
+<div id="loginSection" class="center-card">
+  <h1 class="main-title">TruLub 💕</h1>
+  <input type="text" id="username" placeholder="Enter your cute name 💌">
+  <button onclick="startApp()">Enter TruLub 💖</button>
+</div>
+
+<!-- LOADING -->
+<div id="loadingScreen" class="hidden center-card">
+  <div class="loader"></div>
+  <p>Loading your love universe... 💫</p>
+</div>
+
+<!-- HOME -->
+<div id="home" class="hidden center-card">
+  <h2 id="welcomeText"></h2>
+
+  <button onclick="openSection('dateSection')">Generate Date 💘</button>
+  <button onclick="openSection('conflictSection')">Resolve Conflict 💞</button>
+  <button onclick="openSection('moodSection')">After-Date Mood 💖</button>
+  <button onclick="openSection('letterSection')">AI Love Letter 💌</button>
+</div>
+
+<!-- DATE -->
+<div id="dateSection" class="hidden feature-box">
+  <h2>Romantic Date Ideas 💗</h2>
+  <input type="text" id="moodInput" placeholder="Your mood...">
+  <button onclick="generateDate()">Generate ✨</button>
+  <div id="dateCards" class="slider"></div>
+  <button onclick="goHome()">Back 💕</button>
+</div>
+
+<!-- CONFLICT -->
+<div id="conflictSection" class="hidden feature-box">
+  <h2>Relationship Advice 💞</h2>
+  <button onclick="generateConflict()">Get Advice 💖</button>
+  <div id="conflictOutput" class="typing-box"></div>
+  <button onclick="goHome()">Back 💕</button>
+</div>
+
+<!-- MOOD -->
+<div id="moodSection" class="hidden feature-box">
+  <h2>How did you feel? 💗</h2>
+  <input type="text" id="afterMood">
+  <button onclick="submitMood()">Submit 💘</button>
+  <div id="moodResponse" class="typing-box"></div>
+  <button onclick="goHome()">Back 💕</button>
+</div>
+
+<!-- SPECIAL MOMENTS JOURNAL -->
+<div id="letterSection" class="hidden feature-box">
+  <h2>Date Moments Journal 💌</h2>
+  <p style="color: #666; font-size: 14px; margin: 10px 0;">Capture the special moments that made your date unforgettable! ✨</p>
+  
+  <div style="margin: 20px 0; padding: 20px; background: rgba(255, 20, 147, 0.1); border-radius: 15px;">
+    <h3 style="color: #ff1493; margin-top: 0;">Log Your Special Moments 💕</h3>
+    <textarea id="momentInput" placeholder="E.g., 'When they smiled at me under the stars...' or 'The moment they took my hand...'" 
+      style="width: 100%; height: 60px; padding: 10px; border-radius: 10px; border: 2px solid #ff1493; font-family: 'Fredoka', sans-serif; font-size: 14px; resize: vertical;"></textarea>
+    <button onclick="addMoment()" style="background: #ff1493; color: white; padding: 10px 20px; border: none; border-radius: 10px; cursor: pointer; margin-top: 10px; font-size: 16px;">Add Moment 💕</button>
+  </div>
+
+  <div id="momentsList" style="margin: 20px 0; padding: 20px; background: #fff8f0; border-radius: 15px; border: 2px solid #ff1493; max-height: 350px; overflow-y: auto;"></div>
+  
+  <button onclick="clearMoments()" style="background: #FFB6C1; color: white; padding: 12px 24px; border: none; border-radius: 15px; cursor: pointer; font-size: 16px; margin: 10px 5px;">Clear Journal 🗑️</button>
+  <button onclick="downloadJournal()" style="background: #ff1493; color: white; padding: 12px 24px; border: none; border-radius: 15px; cursor: pointer; font-size: 16px; margin: 10px 5px;">Save Journal 💾</button>
+  
+  <button onclick="goHome()">Back 💕</button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="confetti.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
